@@ -17,7 +17,8 @@ For each device, creates multiple sensors:
 ### Installation and updates
 
 - Recommended via Marketplace/HACS
-- Add the repository URL in your Custom Repositories in HACS > 3 dots in the upper-right corner > Custom repositories
+- Marketplace: Add the repository in Settings > Marketplace > Add from link
+- HACS: Add the repository URL in your Custom Repositories in HACS > 3 dots in the upper-right corner > Custom repositories
 - Restart Home Assistant after installing or updating
 - Updating via HACS is recommended
 

@@ -47,7 +47,7 @@ To get more information about the API credentials and how to retrieve them, see 
 
 ### ⚠️ Fullup Subscription
 
-Fullup Support clarified the new billing service associated with the [Client Portal access](client.fullup.be), which is free until January 1st, 2027. After that, a 24€ annual fee will apply. This fee applies to all services they offer, including Client Portal access, [Developer Portal access](https://auth.fourdata.io/login) (granted for free in this case of personal use), API usage, and data access from your sensors. If you want to retain access to your data and the entire new suite of tools, **you will need to pay the 24€/year fee**.
+Fullup Support clarified the new billing service associated with the [Client Portal access](client.fullup.be), which is free until January 1st, 2027. After that, a 24€ annual fee will apply. This fee applies to all services they offer, including Client Portal access, [Developer Portal access](https://auth.fourdata.io/login) (granted for free in this case of personal use), API usage, and data access from your sensors. If you want to retain access to your data and the entire new suite of tools, **you will need to pay the 24€/year fee**. **This covers the official service and the new official app**, so you will be able to use this integration at no extra cost.
 
 *Note that the Developer Portal is usually a paid service, but Fullup agrees to upgrade your personal account to a professional account for free in this case. This upgrade will not incur any additional fees, but to retain access to all features, the 24€ fee must be paid.*
 
@@ -62,16 +62,25 @@ This **Fullup V2** component is a complete rewrite supporting the new Fullup RES
 
 ## Installation
 
-### HACS Installation
+### Marketplace Installation (previously HACS)
+For instances using Home Assistant Core `2026.11.0` or higher.
+1. Go to Settings > Marketplace > Add from link (in the upper right corner)
+2. Paste the URL of the repository (*https://github.com/leomth13/ha-fullup*)
+3. Click on `Add` and search for the integration name (`Fullup Fuel V2 (New API)`) in the Marketplace list
+4. Open the integration page and click on the `Install` arrow
+5. Restart Home Assistant by confirming the notification in Settings, or restart manually
+
+### HACS Installation 
+For instances using HA Core < `2026.11.0`
 
 1. Open HACS
 2. Click the three dots in the top right corner
-3. Select "Custom repositories"
-4. Add the URL of the repository (https://github.com/leomth13/ha-fullup)
-5. Select "Integration" as the category
-6. Click "Add"
+3. Select `Custom repositories`
+4. Add the URL of the repository (*https://github.com/leomth13/ha-fullup*)
+5. Select `Integration` as the category
+6. Click `Add`
 7. Return to the integrations list in HACS
-8. Search for "Fullup Fuel V2 (New API)
+8. Search for `Fullup Fuel V2 (New API)`
 9. Click on the integration and install it by clicking on the blue arrow in the bottom right corner or at the bottom of the rendered README page
 10. Go into Settings > Confirm Restart, or Restart Home Assistant manually
 
@@ -83,8 +92,8 @@ This **Fullup V2** component is a complete rewrite supporting the new Fullup RES
 ## Configuration
 
 1. Go to Settings -> Devices & Services
-2. Click "Add Integration"
-3. Search for "Fullup Fuel"
+2. Click `Add Integration`
+3. Search for `Fullup Fuel`
 4. Follow the onboarding and instructions provided at each step
 
 ## Available Sensors
@@ -93,8 +102,10 @@ This **Fullup V2** component is a complete rewrite supporting the new Fullup RES
 - Temperature (°C)
 - Battery Level (%)
 - Consumption on a weekly average (7-day) (L)
-- Consumption on a fortnight average (14-day) (L)
+- Consumption on a fortnight average (15-day) (L)
 - Last Seen sensor for the latest data transmission from the device (text sensor)
+
+*Note: Behavior of `Consumption` sensors is quite unexpected sometimes, with reported values increasing and decreasing a few hours later. This is not a bug from the integration, but a common variation found in data reported by the sensors.*
 
 ## Support
 
